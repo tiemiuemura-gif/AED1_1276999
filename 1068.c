@@ -13,99 +13,98 @@ Uso de IA   : utilizei o Codex para procurar erros antes de enviar
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct pilhaNo{
-
+typedef struct pilhaNo {
     char valor;
     struct pilhaNo *abaixo;
+} pilhaNo;
 
-};
-
-typedef struct pilha{
-
+typedef struct pilha {
     int tam;
-    struct pilhaNo *topo;
-};
+    pilhaNo *topo;
+} pilha;
 
-void push (pilha *p, char valor){
-    
-    p->tam++;
+void push(pilha *p, char valor) {
 
-    struct pilha *novo = malloc(sizeof(pilha));
+    pilhaNo *novo = malloc(sizeof(pilhaNo));
 
     novo->valor = valor;
     novo->abaixo = p->topo;
 
     p->topo = novo;
-    
+    p->tam++;
 }
 
-void pop (pilha *p){
+void pop(pilha *p) {
 
-    if (p->tam > 0){
-        struct pilha *velhotopo = p->topo;
+    if (p->tam > 0) {
+        pilhaNo *velhotopo = p->topo;
 
         p->topo = p->topo->abaixo;
-        p->tam--
+        p->tam--;
 
         free(velhotopo);
-
     }
 }
 
-char top (struct pilha *p){
+char top(pilha *p) {
     return p->topo->valor;
 }
 
-int size (struct pilha *p){
+int size(pilha *p) {
     return p->tam;
 }
 
-int empty (struct pilha *p){
+int empty(pilha *p) {
     return p->tam == 0;
 }
 
-void inicializa (struct pilha *p){
+void inicializa(pilha *p) {
     p->tam = 0;
     p->topo = NULL;
 }
 
-void destroi(struct pilha *p){
-    while (!empty(p)){
+void destroi(pilha *p) {
+    while (!empty(p)) {
         pop(p);
     }
 }
 
-int main (){
+int main() {
 
-    int i, tam;
-    struct pilha p;
-    char expressao [1001];
+    int tam;
+    pilha p;
+    char expressao[1001];
 
-    while (scanf("%s\n", &expressao) != EOF){
+    while (scanf("%1000s", expressao) != EOF) {
 
-        inicializa (&p);
+        inicializa(&p);
 
         tam = strlen(expressao);
 
-        for (int i = 0; i < tam; i++){
-            if (expressao[i] == '('){
+        int i;
+
+        for (i = 0; i < tam; i++) {
+
+            if (expressao[i] == '(') {
                 push(&p, '(');
             }
 
-            else if(expressao[i] == ')'){
-                if (empty(&p)){
+            else if (expressao[i] == ')') {
+
+                if (empty(&p)) {
                     break;
-                } else{
-                     pop(&p);
+                } 
+                else {
+                    pop(&p);
                 }
             }
-
         }
 
-        if (i = tam && empty(&p)){
+        if (i == tam && empty(&p)) {
             printf("correct\n");
-        } else{
-            printf ("incorrect\n");
+        } 
+        else {
+            printf("incorrect\n");
         }
 
         destroi(&p);
