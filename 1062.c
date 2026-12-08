@@ -1,4 +1,13 @@
-
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Maria Luiza Tiemi Uemura
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1062
+Data        : -
+Objetivo    : verifica se uma expressão possui os parênteses balanceados
+Dificuldade : foi complicado entender como fazer a funcao principal
+Uso de IA   : utilizei o Codex para procurar erros antes de enviar ao beecrowd
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 
 int main() {
