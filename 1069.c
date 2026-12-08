@@ -19,7 +19,7 @@ int main (){
     scanf ("%d", &N);
 
     while (N != 0){
-        scanf ("%c", Mina);
+        scanf ("%s", Mina);
 
         int abertos = 0;
         int diamantes = 0;
