@@ -1,3 +1,15 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Maria Luiza Tiemi Uemura
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1194
+Data        : .
+Objetivo    : reconstruir uma árvore binária a partir dos percursos pré-ordem (prefixo) e em-ordem (infixo)
+Dificuldade : a funcao principal
+Uso de IA   : para corrigir o texto
+-------------------------------------------------------------------------- */
+
+
 #include <stdio.h>
 #include <string.h>
 
