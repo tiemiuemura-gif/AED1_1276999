@@ -10,7 +10,7 @@ Uso de IA   : utilizei o ChatGPT para corrigir antes de enviar
 -------------------------------------------------------------------------- */
 
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 
 int main (){
     int N;
