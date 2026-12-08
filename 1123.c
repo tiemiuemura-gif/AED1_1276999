@@ -5,8 +5,8 @@ Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/1123
 Data        : -
 Objetivo    : analisar possibilidades de movimentação
-Dificuldade : difícil
-Uso de IA   : para entender
+Dificuldade : bem complexo de entender
+Uso de IA   : para entender o enunciado
 -------------------------------------------------------------------------- */
 
 #include <stdio.h>
