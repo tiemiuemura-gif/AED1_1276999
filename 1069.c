@@ -18,7 +18,7 @@ int main (){
 
     scanf ("%d", &N);
 
-    while (N != 0){
+    while (N--){
         scanf ("%s", Mina);
 
         int abertos = 0;
